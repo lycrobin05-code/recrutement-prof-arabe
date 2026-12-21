@@ -2,7 +2,7 @@
    puis redirection vers la page de remerciement systeme.io, seule page qui envoie le Lead au pixel. */
 (function () {
   var WEBHOOK_URL = "https://hook.eu2.make.com/me45w2k7bobtmpdq2pmpbfhwixvd6bus";
-  var MERCI_URL = "https://lyc-robin05.systeme.io/b92e6e31";
+  var MERCI_URL = "https://alalumiereducoran.systeme.io/31c849c8";
   var DISQUALIF_URL = "non-retenu.html";
 
   var form = document.getElementById("form-prof");
