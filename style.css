@@ -487,6 +487,7 @@ body { overflow-x: hidden; }
 }
 .pform-sub { display: block; font-weight: 400; font-size: 0.9rem; color: #555; margin-top: 4px; }
 .pform-radios { display: flex; gap: 28px; }
+.pform-radios-liste { flex-direction: column; gap: 10px; }
 .pform-days { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 20px; }
 .pform-hp { position: absolute; left: -200vw; top: 0; width: 1px; height: 1px; overflow: hidden; }
 .pform-error, .pform-disqualif {
@@ -511,6 +512,7 @@ body { overflow-x: hidden; }
   .pform-wrapper { padding: 22px 16px 26px; }
   .pform-row { flex-direction: column; gap: 0; }
   .pform-radios { gap: 18px; }
+  .pform-radios-liste { gap: 10px; }
   .pform-days { grid-template-columns: 1fr 1fr; }
 }
 /* sélecteur d'indicatif pays (intl-tel-input) */

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Recrutement — Institut À la lumière du Coran</title>
   <meta name="description" content="L'Institut À la lumière du Coran recrute un professeur d'arabe coranique. Postulez en 5 minutes.">
-  <link rel="stylesheet" href="style.css?v=20261021b">
+  <link rel="stylesheet" href="style.css?v=20261221">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- Meta Pixel Code -->
@@ -65,31 +65,41 @@
   <!-- FORMULAIRE -->
   <section class="form-section" id="postuler">
     <div class="container">
-      <div class="genre-choice" id="genre-choice">
-        <p class="genre-label">Tu es ?</p>
-        <div class="genre-buttons">
-          <button type="button" class="genre-btn" data-genre="homme">Homme</button>
-          <button type="button" class="genre-btn" data-genre="femme">Femme</button>
-        </div>
-      </div>
-
-      <div class="form-wrapper pform-wrapper" id="form-wrapper" hidden>
+      <div class="form-wrapper pform-wrapper" id="form-wrapper">
         <form id="form-prof" class="pform" novalidate>
-          <h2 class="pform-title" id="form-titre">Candidature</h2>
+          <h2 class="pform-title">Candidature — professeur(e)</h2>
 
           <div class="pform-intro">
             <p class="pform-warn">⚠️ À lire avant de remplir</p>
-            <div id="form-intro"></div>
+            <div>
+              <p>Ce formulaire s'adresse exclusivement aux professeurs ayant un niveau équivalent natif en français, ayant déjà enseigné l’arabe à des francophones et qui souhaitent enseigner la lecture et la compréhension de l'arabe du Coran en ligne à des francophones.</p>
+              <p>En rejoignant notre institut en ligne, notre objectif est de te permettre de te concentrer pleinement sur l'enseignement, pendant que nous nous chargeons de t'apporter des élèves de manière stable et prévisible.</p>
+              <p>Nous accompagnons des élèves adultes engagés, de manière individuelle, dans un cursus complet de l'arabe du Coran (lecture et compréhension) sur 10 mois. Nos professeurs bénéficient ainsi d'une activité régulière avec des élèves sérieux et investis dans leur progression. (Pas d'enfants.)</p>
+              <p>Rémunération :</p>
+              <p>Dans notre institut, ce sont les élèves qui viennent à toi. Nous t'apportons des élèves jusqu'à environ 26 à 30 heures par semaine.</p>
+              <p>Tu n'as pas à chercher d'élèves : tu te concentres sur l'enseignement, on s'occupe de remplir ton planning.</p>
+              <p>Aujourd'hui, nous assurons une rémunération autour de 8 € par heure de cours, avec une évolution vers un salaire fixe mensuel si nous nous rapprochons d'un temps plein avec toi.</p>
+              <p>Après l'envoi de ce formulaire, tu arrives sur une page qui te demandera d'effectuer une étape supplémentaire : nous envoyer un message vocal sur WhatsApp dans lequel tu expliques, en français, le moudaf et moudaf ilayh — comment le reconnaître et comment le construire.</p>
+              <p>Si tu parviens à rejoindre l'institut, tu expliqueras la langue arabe en français : ce message vocal nous permettra d'évaluer ton niveau de français et tes connaissances.</p>
+              <p>Si tes connaissances ne te permettent pas de nous faire cette explication en français, merci de ne pas remplir ce formulaire : ta candidature ne serait pas retenue.</p>
+              <p>Donc si tu ne corresponds pas à ces critères, merci de ne pas remplir ce formulaire.</p>
+            </div>
           </div>
 
-          <div class="pform-check">
-            <label><input type="checkbox" name="video_vue" required> <span>Je coche cette case si j'ai bien regardé la vidéo de présentation EN ENTIER, et si j'ai bien lu le texte ci-dessus. <b>*</b></span></label>
+          <div class="pform-field">
+            <span class="pform-label">J'ai bien regardé la vidéo de présentation EN ENTIER, et j'ai bien lu le texte ci-dessus. <b>*</b></span>
+            <div class="pform-radios">
+              <label><input type="radio" name="video_vue" value="Oui" required> Oui</label>
+              <label><input type="radio" name="video_vue" value="Non" data-refus required> Non</label>
+            </div>
           </div>
-          <div class="pform-check">
-            <label><input type="checkbox" name="temps_plein" required> <span id="lbl-temps-plein"></span> <b>*</b></label>
-          </div>
-          <div class="pform-check">
-            <label><input type="checkbox" name="francais" required> <span>Je certifie que je parle parfaitement français. Si ce n'est pas le cas, il est inutile de postuler. <b>*</b></span></label>
+
+          <div class="pform-field">
+            <span class="pform-label">Je parle parfaitement français. <b>*</b></span>
+            <div class="pform-radios">
+              <label><input type="radio" name="francais" value="Oui" required> Oui</label>
+              <label><input type="radio" name="francais" value="Non" data-refus required> Non</label>
+            </div>
           </div>
 
           <div class="pform-row">
@@ -123,22 +133,26 @@
           </div>
 
           <div class="pform-field">
-            <label for="f-approche" id="lbl-approche"></label>
+            <label for="f-approche">Quelle approche utilisez-vous pour enseigner la compréhension de l'arabe coranique ? (de quelle manière tu enseignes l'arabe pour qu'un élève comprenne l'arabe du Coran) <b>*</b></label>
             <textarea id="f-approche" name="approche_comprehension" rows="5" required></textarea>
           </div>
 
           <div class="pform-field">
-            <label for="f-activite">Est-ce que l'enseignement est votre activité principale ? <b>*</b></label>
-            <textarea id="f-activite" name="activite_principale" rows="5" required></textarea>
-          </div>
-
-          <div class="pform-field">
-            <label for="f-heures">Si l'on venait à te recruter dès cette semaine par exemple, combien d'heures par semaine pouvez-vous consacrer à l'enseignement (environ) ? <b>*</b></label>
+            <label for="f-heures">Si l'on venait à te recruter dès cette semaine par exemple, combien d'heures par semaine (environ) pouvez-vous consacrer à l'enseignement pour le moment ? <b>*</b></label>
             <textarea id="f-heures" name="heures_semaine" rows="5" required></textarea>
           </div>
 
           <div class="pform-field">
-            <span class="pform-label">Quels jours êtes-vous disponible pour enseigner ? (Si tu n'es pas disponible le dimanche, merci de ne pas remplir le formulaire.) <b>*</b></span>
+            <span class="pform-label">Est-ce que l'enseignement de l'arabe est votre activité principale ? <b>*</b></span>
+            <div class="pform-radios pform-radios-liste">
+              <label><input type="radio" name="activite_principale" value="Oui." required> Oui.</label>
+              <label><input type="radio" name="activite_principale" value="Non, mais ça peut le devenir." required> Non, mais ça peut le devenir.</label>
+              <label><input type="radio" name="activite_principale" value="Non, et je ne souhaite pas que ça soit le cas." data-refus required> Non, et je ne souhaite pas que ça soit le cas.</label>
+            </div>
+          </div>
+
+          <div class="pform-field">
+            <span class="pform-label">Quels jours êtes-vous disponible pour enseigner ? (Si tu n'es pas disponible le dimanche, merci de ne pas remplir le formulaire.)</span>
             <div class="pform-days">
               <label><input type="checkbox" name="jours" value="Tous les jours"> Tous les jours</label>
               <label><input type="checkbox" name="jours" value="Lundi"> Lundi</label>
@@ -152,35 +166,25 @@
           </div>
 
           <div class="pform-field">
-            <label for="f-tarif">Quel est actuellement votre tarif horaire pour un cours individuel d'arabe coranique ? (en euro, sinon préciser la devise) <b>*</b></label>
+            <label for="f-infos">Peux-tu préciser les horaires où tu es disponible en général (préciser le fuseau horaire) ?</label>
+            <textarea id="f-infos" name="infos" rows="5"></textarea>
+          </div>
+
+          <div class="pform-field">
+            <label for="f-tarif">Quel est actuellement votre tarif horaire pour un cours individuel d'arabe ? (en euro, sinon préciser la devise) <b>*</b></label>
             <textarea id="f-tarif" name="tarif_horaire" rows="5" required></textarea>
           </div>
 
           <div class="pform-field">
-            <span class="pform-label">As-tu un ordinateur avec une webcam pour les cours en visio ? <b>*</b></span>
+            <span class="pform-label">As-tu un ordinateur avec une webcam, une bonne connexion internet, et tu es à l'aise avec l'informatique pour les cours en visio ? <b>*</b></span>
             <div class="pform-radios">
               <label><input type="radio" name="webcam" value="Oui" required> Oui</label>
-              <label><input type="radio" name="webcam" value="Non" required> Non</label>
+              <label><input type="radio" name="webcam" value="Non" data-refus required> Non</label>
             </div>
-          </div>
-
-          <div class="pform-field">
-            <span class="pform-label">As-tu une bonne connexion internet ? <b>*</b></span>
-            <div class="pform-radios">
-              <label><input type="radio" name="connexion" value="Oui" required> Oui</label>
-              <label><input type="radio" name="connexion" value="Non" required> Non</label>
-            </div>
-          </div>
-
-          <p class="pform-disqualif" id="form-disqualif" hidden>Un ordinateur avec webcam et une bonne connexion internet sont indispensables pour enseigner dans l'institut. Ta candidature ne peut donc pas être retenue pour le moment.</p>
-
-          <div class="pform-field">
-            <label for="f-infos">As-tu des informations supplémentaires à nous donner ? <span class="pform-sub">(N'hésite pas à nous préciser si tu es disponible le soir. Nous avons beaucoup d'élèves qui prennent des cours sur ces créneaux et nous donnons donc la priorité aux professeurs disponibles en soirée.)</span></label>
-            <textarea id="f-infos" name="infos" rows="5"></textarea>
           </div>
 
           <div class="pform-check">
-            <label><input type="checkbox" name="etape_vocal" required> <span id="lbl-etape"></span> <b>*</b></label>
+            <label><input type="checkbox" name="etape_vocal" required> <span>Après avoir appuyé sur « Envoyer », je vais être redirigé(e) sur une page pour effectuer l'étape 3 (message vocal WhatsApp). Sans cette étape, ma candidature ne sera pas retenue. <b>*</b></span></label>
           </div>
 
           <!-- anti-bot : doit rester vide -->
@@ -282,6 +286,6 @@
       }
     } catch (e) { /* si la librairie ne charge pas, le champ reste un champ texte classique */ }
   </script>
-  <script src="form.js"></script>
+  <script src="form.js?v=20261221"></script>
 </body>
 </html>
