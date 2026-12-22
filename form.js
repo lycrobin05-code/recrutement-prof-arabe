@@ -28,6 +28,8 @@
 
   // « Tous les jours » exclut les jours cochés un par un
   var dayBoxes = tous('input[name="jours"]');
+  var joursErreur = document.getElementById("jours-error");
+  dayBoxes.forEach(function (b) { b.addEventListener("change", function () { if (b.checked) joursErreur.hidden = true; }); });
   dayBoxes.forEach(function (box) {
     box.addEventListener("change", function () {
       if (!box.checked) return;
@@ -66,6 +68,11 @@
     var refus = form.querySelector("input[data-refus]:checked");
     if (refus) { location.href = pageRefus(refus.name); return; }
     if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (!dayBoxes.some(function (b) { return b.checked; })) {
+      joursErreur.hidden = false;
+      document.getElementById("f-jours").scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
 
     var v = function (name) { return (form[name].value || "").trim(); };
 

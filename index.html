@@ -152,8 +152,8 @@
           </div>
 
           <div class="pform-field">
-            <span class="pform-label">Quels jours êtes-vous disponible pour enseigner ? (Si tu n'es pas disponible le dimanche, merci de ne pas remplir le formulaire.)</span>
-            <div class="pform-days">
+            <span class="pform-label">Quels jours êtes-vous disponible pour enseigner ? (Si tu n'es pas disponible le dimanche, merci de ne pas remplir le formulaire.) <b>*</b></span>
+            <div class="pform-days" id="f-jours">
               <label><input type="checkbox" name="jours" value="Tous les jours"> Tous les jours</label>
               <label><input type="checkbox" name="jours" value="Lundi"> Lundi</label>
               <label><input type="checkbox" name="jours" value="Mardi"> Mardi</label>
@@ -163,6 +163,7 @@
               <label><input type="checkbox" name="jours" value="Samedi"> Samedi</label>
               <label><input type="checkbox" name="jours" value="Dimanche"> Dimanche</label>
             </div>
+            <p class="pform-error" id="jours-error" hidden>Coche au moins un jour où tu es disponible pour enseigner.</p>
           </div>
 
           <div class="pform-field">
@@ -286,6 +287,6 @@
       }
     } catch (e) { /* si la librairie ne charge pas, le champ reste un champ texte classique */ }
   </script>
-  <script src="form.js?v=20261221b"></script>
+  <script src="form.js?v=20261222"></script>
 </body>
 </html>
