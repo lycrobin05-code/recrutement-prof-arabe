@@ -1,7 +1,8 @@
-/* Candidature professeur(e) → webhook Make 10010613 (→ Airtable Prof arabe Hommes / Femmes),
+/* Candidature professeur(e) → CRM Baynah et webhook Make 10010613 (→ Airtable Prof arabe Hommes / Femmes),
    puis redirection vers la page de remerciement systeme.io, seule page qui envoie le Lead au pixel. */
 (function () {
   var WEBHOOK_URL = "https://hook.eu2.make.com/me45w2k7bobtmpdq2pmpbfhwixvd6bus";
+  var CRM_URL = "https://crm-baynah.vercel.app/api/entrees?source=candidature&type=prof";
   var MERCI_URL = "https://alalumiereducoran.systeme.io/31c849c8";
   var DISQUALIF_URL = "non-retenu.html";
 
@@ -112,6 +113,13 @@
     submitBtn.disabled = true;
     submitBtn.textContent = "Envoi en cours…";
 
+    var crm = fetch(CRM_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: JSON.stringify(payload),
+      keepalive: true
+    }).then(function (r) { return r.ok; }, function () { return false; });
+
     fetch(WEBHOOK_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -119,6 +127,11 @@
     }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       location.href = MERCI_URL;
+    }).catch(function () {
+      return Promise.race([crm, new Promise(function (ok) { setTimeout(function () { ok(false); }, 10000); })]).then(function (recu) {
+        if (!recu) throw new Error("CRM");
+        location.href = MERCI_URL;
+      });
     }).catch(function () {
       submitBtn.disabled = false;
       submitBtn.textContent = "Passer à l'étape suivante";
