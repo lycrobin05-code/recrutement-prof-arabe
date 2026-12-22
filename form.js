@@ -97,7 +97,7 @@
       temps_plein: false, // question retirée du formulaire : jamais « accepté » à la place du candidat
       francais: choix("francais") === "Oui",
       methode_lecture: v("methode_lecture"),
-      approche_comprehension: v("approche_comprehension"),
+      approche_comprehension: "", // question retirée dans le CRM
       activite_principale: choix("activite_principale"),
       heures_semaine: v("heures_semaine"),
       jours: dayBoxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; }),
@@ -121,7 +121,7 @@
       location.href = MERCI_URL;
     }).catch(function () {
       submitBtn.disabled = false;
-      submitBtn.textContent = "Envoyer ma candidature";
+      submitBtn.textContent = "Passer à l'étape suivante";
       showError("Oups, un souci à l'envoi. Vérifie ta connexion et réessaie dans un instant.");
     });
   });
